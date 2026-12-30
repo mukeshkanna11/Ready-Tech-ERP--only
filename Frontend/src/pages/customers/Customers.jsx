@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 
 import api from "../../services/api";
+import EmailCustomerButton from "../../components/EmailCustomerButton.jsx";
 
 // ============================================================
 // CONFIG
@@ -2521,6 +2522,8 @@ const handleSubmit = async (event) => {
 
                         <td className="px-5 py-4">
                           <div className="flex justify-end gap-1">
+                            <EmailCustomerButton customer={customer} />
+
                             <button
                               type="button"
                               title="View"

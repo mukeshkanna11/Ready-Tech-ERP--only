@@ -70,6 +70,7 @@ import Payslips from "./pages/hr/Payslips.jsx";
 import Performance from "./pages/hr/Performance.jsx";
 import HRReports from "./pages/hr/HRReports.jsx";
 import Reports from "./pages/reports/Reports.jsx";
+import Integrations from "./pages/integrations/Integrations.jsx";
 
 
 // ==================== LAYOUT ====================
@@ -349,6 +350,7 @@ function App() {
           element={<WorkflowDetails />}
         />
 <Route path="/reports" element={<Reports />} />
+<Route path="/integrations" element={<Integrations />} />
 
           {/* AI Content */}
           <Route path="/ai" element={<AIDashboard />} />

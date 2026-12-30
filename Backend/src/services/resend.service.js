@@ -442,6 +442,31 @@ ${safeMessage}
   }
 };
 
+/**
+ * Send a plain customer email from the default ReadyTech sender
+ * (fallback when the workspace has no connected mailbox)
+ */
+const sendCustomerEmail = async ({ to, subject, message, replyTo }) => {
+  if (!process.env.RESEND_FROM_EMAIL) {
+    throw new Error("RESEND_FROM_EMAIL is not configured");
+  }
+
+  const result = await getResendClient().emails.send({
+    from: process.env.RESEND_FROM_EMAIL,
+    to: [to],
+    ...(replyTo && { replyTo }),
+    subject,
+    html: `<div style="white-space:pre-wrap;font-family:Arial,Helvetica,sans-serif">${escapeHtml(message)}</div>`,
+  });
+
+  if (result?.error) {
+    throw new Error(result.error.message || "Resend failed to send email");
+  }
+
+  return { id: result?.data?.id || null };
+};
+
 module.exports = {
   sendSupportEmail,
+  sendCustomerEmail,
 };

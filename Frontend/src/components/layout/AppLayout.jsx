@@ -28,6 +28,7 @@ import {
   FolderKanban,
   ListTodo,
   BarChart3,
+  Plug,
   GitBranch,
   X,
   LogOut,
@@ -167,6 +168,11 @@ const NAV_ITEMS = [
   to: "/reports",
   label: "Reports",
   icon: BarChart3,
+},
+{
+  to: "/integrations",
+  label: "Integrations",
+  icon: Plug,
 },
 
 ];

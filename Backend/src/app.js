@@ -42,6 +42,7 @@ const workflowRoutes = require("./routes/workflow.routes");
 const reportsRoutes = require("./routes/reports.routes");
 const aiRoutes = require("./routes/ai.routes");
 const supportRoutes = require("./routes/support.routes");
+const emailRoutes = require("./routes/email.routes");
 
 const {
   notFound,
@@ -168,6 +169,7 @@ app.use("/api/workflows", workflowRoutes);
 app.use("/api/reports", reportsRoutes);
 app.use("/api/ai", aiRoutes);
 app.use("/api/support", supportRoutes);
+app.use("/api/email", emailRoutes);
 
 // --------------------------------------------------
 // 404 Handler
